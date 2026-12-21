@@ -4,6 +4,7 @@ import {
   getProcessingStatusLabel,
   getTotalCaption,
   type Order,
+  type PaymentStatus,
   type ProcessingStatus,
 } from "@/entities/order";
 import {
@@ -15,11 +16,14 @@ import {
   Stepper,
   type StepperItem,
 } from "@/shared/ui";
+import { OrderItems } from "./OrderItems";
 import styles from "./OrderPage.module.scss";
 
 type OrderPageProps = {
   order: Order;
 };
+
+type BadgeTone = "neutral" | "accent" | "warning" | "success" | "danger";
 
 const STEPPER_STATUSES: ProcessingStatus[] = [
   "received",
@@ -51,75 +55,99 @@ function getStepperItems(currentStatus: ProcessingStatus): StepperItem[] {
   });
 }
 
-export function OrderPage({ order }: OrderPageProps) {
-  const pendingItem = order.items.find((item) => item.status === "pending");
+function getPaymentBadgeTone(status: PaymentStatus): BadgeTone {
+  if (status === "paid") {
+    return "success";
+  }
 
+  if (status === "refunded") {
+    return "danger";
+  }
+
+  return "warning";
+}
+
+export function OrderPage({ order }: OrderPageProps) {
   return (
     <div className={styles.page}>
+      <header className={styles.pageHeader}>
+        <h1 className={styles.orderTitle}>Заявка №{order.number}</h1>
+      </header>
+
       <Card>
-        <p className={styles.kicker}>Заявка №{order.number}</p>
-        <div className={styles.heroHeader}>
-          <h1 className={styles.title}>
-            {getProcessingStatusLabel(order.processingStatus)}
-          </h1>
-          <div className={styles.badges}>
-            <Badge tone="accent">
-              {getProcessingStatusLabel(order.processingStatus)}
-            </Badge>
-            <Badge tone="warning">
-              {getPaymentStatusLabel(order.paymentStatus)}
-            </Badge>
-          </div>
-        </div>
+        <h2 className={styles.statusTitle}>
+          {getProcessingStatusLabel(order.processingStatus)}
+        </h2>
         <p className={styles.lead}>{getBuyerNextAction(order)}</p>
         <div className={styles.stepper}>
           <Stepper items={getStepperItems(order.processingStatus)} />
         </div>
       </Card>
 
-      <div className={styles.slots}>
+      <Card>
+        <Section
+          title="Оплата"
+          actions={
+            <Badge tone={getPaymentBadgeTone(order.paymentStatus)}>
+              {getPaymentStatusLabel(order.paymentStatus)}
+            </Badge>
+          }
+        >
+          <p className={styles.muted}>
+            Статус оплаты учитывается отдельно от обработки заявки.
+          </p>
+        </Section>
+      </Card>
+
+      <Card>
+        <OrderItems
+          items={order.items}
+          processedCount={order.processedCount}
+          totalCount={order.totalCount}
+        />
+      </Card>
+
+      <div className={styles.details}>
         <Card>
-          <Section title="Статус">
-            <p className={styles.muted}>
-              Обработка: {getProcessingStatusLabel(order.processingStatus)}.
-              Оплата: {getPaymentStatusLabel(order.paymentStatus)}.
+          <Section title="Итог">
+            <p className={styles.amount}>
+              <Money kopecks={order.totalKopecks} />
             </p>
+            <p className={styles.muted}>{getTotalCaption(order)}</p>
           </Section>
         </Card>
+
         <Card>
-          <Section title="Позиции">
-            <p className={styles.muted}>
-              Подобрано {order.processedCount} из {order.totalCount}.
-              {pendingItem ? (
-                <>
-                  {" "}
-                  Ожидает подбора: {pendingItem.clientName}. Цена:{" "}
-                  <Money kopecks={pendingItem.unitPriceKopecks} />.
-                </>
-              ) : null}
-            </p>
+          <Section title="Плательщик">
+            <p className={styles.payerName}>{order.payer.name}</p>
+            <p className={styles.muted}>{order.payer.email}</p>
           </Section>
         </Card>
+
         <Card>
           <Section
-            title="Итог и счёт"
+            title="Счёт"
             actions={
               order.invoice ? (
                 <Button
                   href={order.invoice.url}
                   download={order.invoice.filename}
-                  variant="secondary"
                 >
                   Скачать счёт
                 </Button>
               ) : null
             }
           >
-            <p className={styles.muted}>
-              {getTotalCaption(order)}: <Money kopecks={order.totalKopecks} />.
-              Плательщик: {order.payer.name}.
-              {order.invoice ? ` Счёт: ${order.invoice.number}.` : null}
-            </p>
+            {order.invoice ? (
+              <>
+                <p className={styles.invoiceNumber}>{order.invoice.number}</p>
+                <p className={styles.muted}>{order.invoice.note}</p>
+              </>
+            ) : (
+              <p className={styles.muted}>
+                Счёт появится, когда предложение будет готово.
+              </p>
+            )}
           </Section>
         </Card>
       </div>

@@ -1,0 +1,151 @@
+@use "../../shared/styles/tools" as *;
+
+.section {
+  display: grid;
+  gap: $space-3;
+}
+
+.heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+  width: 100%;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.toggleText {
+  display: grid;
+  gap: $space-2;
+  min-width: 0;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: 700;
+  line-height: $line-height-tight;
+}
+
+.description,
+.pendingHint,
+.toggleLabel {
+  color: var(--color-text-muted);
+}
+
+.description,
+.pendingHint {
+  font-size: $font-size-md;
+  font-weight: 400;
+  line-height: $line-height-base;
+}
+
+.pendingHint {
+  overflow-wrap: anywhere;
+}
+
+.toggleMeta {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: $space-2;
+  min-height: calc(#{$font-size-lg} * #{$line-height-tight});
+}
+
+.toggleLabel {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.chevron {
+  display: block;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  color: var(--color-text-muted);
+  transform: translateY(-1px);
+  transition: transform 280ms ease;
+}
+
+.chevronOpen {
+  transform: translateY(1px) rotate(180deg);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 320ms ease;
+}
+
+.panelOpen {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.itemList {
+  display: grid;
+  gap: $space-3;
+  padding-top: $space-2;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: $space-2 $space-3;
+  align-items: start;
+  padding-bottom: $space-3;
+  border-bottom: 1px solid var(--color-border);
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  @include tablet {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+
+.itemIndex {
+  color: var(--color-text-muted);
+  font-size: $font-size-sm;
+  font-weight: 700;
+  line-height: $line-height-base;
+}
+
+.itemName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.itemStatus {
+  grid-column: 2;
+
+  @include tablet {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron,
+  .panel {
+    transition: none;
+  }
+}

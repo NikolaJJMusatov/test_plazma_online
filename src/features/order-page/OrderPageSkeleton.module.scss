@@ -1,17 +1,21 @@
 @use "../../shared/styles/tools" as *;
 
-.kicker {
-  width: 132px;
-  height: 14px;
-  margin-bottom: $space-3;
-}
-
-.title {
-  width: min(100%, 280px);
+.orderTitle {
+  width: min(100%, 260px);
   height: 32px;
 
   @include tablet {
     height: 40px;
+  }
+}
+
+.statusTitle {
+  width: min(100%, 280px);
+  height: 28px;
+  margin-bottom: $space-3;
+
+  @include tablet {
+    height: 32px;
   }
 }
 
@@ -24,7 +28,8 @@
 .lead,
 .leadShort,
 .line,
-.lineShort {
+.lineShort,
+.sectionDescription {
   height: 16px;
 }
 
@@ -77,7 +82,7 @@
   }
 }
 
-.slotHeader {
+.sectionHeader {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -86,9 +91,19 @@
   margin-bottom: $space-4;
 }
 
-.slotTitle {
+.sectionTitle {
   width: 120px;
   height: 24px;
+  margin-bottom: $space-2;
+}
+
+.sectionDescription {
+  width: 160px;
+}
+
+.toggle {
+  width: 88px;
+  height: 20px;
 }
 
 .button {

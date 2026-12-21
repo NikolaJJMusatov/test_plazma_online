@@ -5,25 +5,11 @@
   gap: $space-5;
 }
 
-.kicker {
-  margin-bottom: $space-3;
-  color: var(--color-accent);
-  font-size: $font-size-sm;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.pageHeader {
+  display: grid;
 }
 
-.heroHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: $space-3;
-  margin-bottom: $space-3;
-}
-
-.title {
+.orderTitle {
   font-size: $font-size-xl;
   line-height: $line-height-tight;
 
@@ -32,10 +18,14 @@
   }
 }
 
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-2;
+.statusTitle {
+  margin-bottom: $space-3;
+  font-size: $font-size-lg;
+  line-height: $line-height-tight;
+
+  @include tablet {
+    font-size: $font-size-xl;
+  }
 }
 
 .lead,
@@ -51,11 +41,39 @@
   margin-top: $space-5;
 }
 
-.slots {
+.details {
   display: grid;
   gap: $space-4;
 
   @include tablet {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  @include desktop {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.details > :last-child {
+  @include tablet {
+    grid-column: 1 / -1;
+  }
+
+  @include desktop {
+    grid-column: auto;
+  }
+}
+
+.amount {
+  margin-bottom: $space-2;
+  font-size: $font-size-xl;
+  font-weight: 700;
+  line-height: $line-height-tight;
+}
+
+.payerName,
+.invoiceNumber {
+  margin-bottom: $space-2;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }

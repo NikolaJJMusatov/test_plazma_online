@@ -3,7 +3,7 @@ import pageStyles from "./OrderPage.module.scss";
 import styles from "./OrderPageSkeleton.module.scss";
 
 const STEPPER_PLACEHOLDERS = [1, 2, 3, 4, 5];
-const SLOT_PLACEHOLDERS = ["status", "items", "total"] as const;
+const DETAIL_PLACEHOLDERS = ["total", "payer", "invoice"] as const;
 
 export function OrderPageSkeleton() {
   return (
@@ -15,15 +15,12 @@ export function OrderPageSkeleton() {
     >
       <VisuallyHidden>Загружаем заявку</VisuallyHidden>
 
+      <div className={pageStyles.pageHeader}>
+        <Skeleton className={styles.orderTitle} />
+      </div>
+
       <Card>
-        <Skeleton className={styles.kicker} />
-        <div className={pageStyles.heroHeader}>
-          <Skeleton className={styles.title} />
-          <div className={pageStyles.badges}>
-            <Skeleton className={styles.badge} />
-            <Skeleton className={styles.badge} />
-          </div>
-        </div>
+        <Skeleton className={styles.statusTitle} />
         <Skeleton className={styles.lead} />
         <Skeleton className={styles.leadShort} />
         <ol className={styles.stepper} aria-hidden="true">
@@ -36,12 +33,33 @@ export function OrderPageSkeleton() {
         </ol>
       </Card>
 
-      <div className={pageStyles.slots}>
-        {SLOT_PLACEHOLDERS.map((slot) => (
-          <Card key={slot}>
-            <div className={styles.slotHeader}>
-              <Skeleton className={styles.slotTitle} />
-              {slot === "total" ? <Skeleton className={styles.button} /> : null}
+      <Card>
+        <div className={styles.sectionHeader}>
+          <Skeleton className={styles.sectionTitle} />
+          <Skeleton className={styles.badge} />
+        </div>
+        <Skeleton className={styles.line} />
+      </Card>
+
+      <Card>
+        <div className={styles.sectionHeader}>
+          <div>
+            <Skeleton className={styles.sectionTitle} />
+            <Skeleton className={styles.sectionDescription} />
+          </div>
+          <Skeleton className={styles.toggle} />
+        </div>
+        <Skeleton className={styles.line} />
+      </Card>
+
+      <div className={pageStyles.details}>
+        {DETAIL_PLACEHOLDERS.map((detail) => (
+          <Card key={detail}>
+            <div className={styles.sectionHeader}>
+              <Skeleton className={styles.sectionTitle} />
+              {detail === "invoice" ? (
+                <Skeleton className={styles.button} />
+              ) : null}
             </div>
             <Skeleton className={styles.line} />
             <Skeleton className={styles.lineShort} />
