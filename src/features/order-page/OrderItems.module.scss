@@ -106,41 +106,86 @@
 
 .item {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: $space-2 $space-3;
-  align-items: start;
-  padding-bottom: $space-3;
-  border-bottom: 1px solid var(--color-border);
+  gap: $space-4;
+  padding: $space-4;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-md;
+}
 
-  &:last-child {
-    padding-bottom: 0;
-    border-bottom: 0;
-  }
-
-  @include tablet {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-  }
+.itemHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
 }
 
 .itemIndex {
   color: var(--color-text-muted);
   font-size: $font-size-sm;
   font-weight: 700;
-  line-height: $line-height-base;
 }
 
-.itemName {
+.names {
+  display: grid;
+  gap: $space-3;
+
+  @include tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nameBlock {
   min-width: 0;
+}
+
+.nameLabel,
+.sku,
+.meta dt {
+  color: var(--color-text-muted);
+  font-size: $font-size-sm;
+}
+
+.nameValue,
+.namePending,
+.meta dd {
+  margin-top: $space-1;
   overflow-wrap: anywhere;
 }
 
-.itemStatus {
-  grid-column: 2;
+.nameValue {
+  font-weight: 600;
+}
+
+.namePending {
+  color: var(--color-text-muted);
+}
+
+.sku {
+  margin-top: $space-1;
+}
+
+.meta {
+  display: grid;
+  gap: $space-3;
 
   @include tablet {
-    grid-column: auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+.metaItem {
+  min-width: 0;
+}
+
+.meta dd {
+  font-weight: 600;
+}
+
+.pendingNote {
+  color: var(--color-warning);
+  font-size: $font-size-sm;
 }
 
 @media (prefers-reduced-motion: reduce) {

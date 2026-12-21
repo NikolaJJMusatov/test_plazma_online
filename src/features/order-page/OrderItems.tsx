@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import type { OrderItem, OrderItemStatus } from "@/entities/order";
-import { Badge } from "@/shared/ui";
+import { Badge, Money } from "@/shared/ui";
 import styles from "./OrderItems.module.scss";
 
 type BadgeTone = "neutral" | "accent" | "warning" | "success" | "danger";
@@ -15,7 +15,7 @@ type OrderItemsProps = {
 
 const ITEM_STATUS_LABELS: Record<OrderItemStatus, string> = {
   matched: "Подобрано",
-  pending: "Ожидает подбора",
+  pending: "Подбираем товар",
   unavailable: "Нет предложения",
 };
 
@@ -29,6 +29,85 @@ function getItemBadgeTone(status: OrderItemStatus): BadgeTone {
   }
 
   return "warning";
+}
+
+function getSupplierText(item: OrderItem): string {
+  if (item.status === "pending") {
+    return "Товар ещё подбираем";
+  }
+
+  if (item.status === "unavailable" || !item.supplierName) {
+    return "Предложение пока не подготовлено";
+  }
+
+  return item.supplierName;
+}
+
+function OrderItemCard({ item }: { item: OrderItem }) {
+  const isPending = item.status === "pending";
+
+  return (
+    <li className={styles.item}>
+      <div className={styles.itemHeader}>
+        <span className={styles.itemIndex}>Позиция {item.id}</span>
+        <Badge tone={getItemBadgeTone(item.status)}>
+          {ITEM_STATUS_LABELS[item.status]}
+        </Badge>
+      </div>
+
+      <div className={styles.names}>
+        <div className={styles.nameBlock}>
+          <p className={styles.nameLabel}>Вы запросили</p>
+          <p className={styles.nameValue}>{item.clientName}</p>
+        </div>
+        <div className={styles.nameBlock}>
+          <p className={styles.nameLabel}>Подобрали</p>
+          <p
+            className={
+              item.supplierName ? styles.nameValue : styles.namePending
+            }
+          >
+            {getSupplierText(item)}
+          </p>
+          {item.supplierSku ? (
+            <p className={styles.sku}>Артикул {item.supplierSku}</p>
+          ) : null}
+        </div>
+      </div>
+
+      <dl className={styles.meta}>
+        <div className={styles.metaItem}>
+          <dt>Количество</dt>
+          <dd>
+            {item.quantity} {item.unit}
+          </dd>
+        </div>
+        <div className={styles.metaItem}>
+          <dt>Цена</dt>
+          <dd>
+            <Money kopecks={item.unitPriceKopecks} />
+          </dd>
+        </div>
+        <div className={styles.metaItem}>
+          <dt>Сумма</dt>
+          <dd>
+            <Money kopecks={item.lineTotalKopecks} />
+          </dd>
+        </div>
+        <div className={styles.metaItem}>
+          <dt>Срок отгрузки</dt>
+          <dd>{item.shippingEta ?? "Появится после подбора"}</dd>
+        </div>
+      </dl>
+
+      {isPending ? (
+        <p className={styles.pendingNote}>
+          Эта позиция пока не входит в текущий итог. Цена появится после
+          подбора.
+        </p>
+      ) : null}
+    </li>
+  );
 }
 
 export function OrderItems({
@@ -82,7 +161,7 @@ export function OrderItems({
 
       {!open && pendingItem ? (
         <p className={styles.pendingHint}>
-          Ожидает подбора: {pendingItem.clientName}
+          Подбираем товар: {pendingItem.clientName}
         </p>
       ) : null}
 
@@ -97,15 +176,7 @@ export function OrderItems({
         <div className={styles.panelInner}>
           <ol className={styles.itemList}>
             {items.map((item) => (
-              <li key={item.id} className={styles.item}>
-                <span className={styles.itemIndex}>{item.id}</span>
-                <span className={styles.itemName}>{item.clientName}</span>
-                <span className={styles.itemStatus}>
-                  <Badge tone={getItemBadgeTone(item.status)}>
-                    {ITEM_STATUS_LABELS[item.status]}
-                  </Badge>
-                </span>
-              </li>
+              <OrderItemCard key={item.id} item={item} />
             ))}
           </ol>
         </div>
