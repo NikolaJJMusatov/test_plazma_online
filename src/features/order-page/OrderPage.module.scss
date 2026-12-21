@@ -1,0 +1,65 @@
+@use "../../shared/styles/tools" as *;
+
+.page {
+  display: grid;
+  gap: $space-5;
+}
+
+.hero,
+.slot {
+  @include card;
+}
+
+.hero {
+  padding: $space-5;
+
+  @include tablet {
+    padding: $space-6;
+  }
+}
+
+.kicker {
+  margin-bottom: $space-3;
+  color: var(--color-accent);
+  font-size: $font-size-sm;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin-bottom: $space-3;
+  font-size: $font-size-xl;
+  line-height: $line-height-tight;
+
+  @include tablet {
+    font-size: $font-size-2xl;
+  }
+}
+
+.lead {
+  max-width: 62ch;
+  color: var(--color-text-muted);
+}
+
+.slots {
+  display: grid;
+  gap: $space-4;
+
+  @include tablet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.slot {
+  padding: $space-5;
+}
+
+.slot h2 {
+  margin-bottom: $space-2;
+  font-size: $font-size-lg;
+}
+
+.slot p {
+  color: var(--color-text-muted);
+}

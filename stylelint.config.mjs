@@ -1,6 +1,6 @@
 /** @type {import("stylelint").Config} */
 const config = {
-  extends: ["stylelint-config-standard", "stylelint-config-css-modules"],
+  extends: ["stylelint-config-standard-scss", "stylelint-config-css-modules"],
   ignoreFiles: [".next/**", "node_modules/**", "out/**", "build/**"],
   rules: {
     "selector-class-pattern": [

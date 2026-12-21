@@ -10,6 +10,8 @@
 - React
 - TypeScript
 - CSS Modules
+- SCSS
+- Светлая и тёмная тема
 
 ## Локальный запуск
 

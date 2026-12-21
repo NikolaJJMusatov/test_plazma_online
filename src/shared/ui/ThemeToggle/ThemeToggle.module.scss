@@ -1,0 +1,16 @@
+@use "../../styles/tools" as *;
+
+.button {
+  min-height: 40px;
+  padding: 0 $space-4;
+  color: var(--color-text);
+  white-space: nowrap;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: $radius-sm;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-surface-muted);
+}
