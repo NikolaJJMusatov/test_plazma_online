@@ -1,20 +1,19 @@
 "use client";
 
 import { useTheme } from "@/shared/theme/ThemeProvider";
-import styles from "./ThemeToggle.module.scss";
+import { Button } from "@/shared/ui/Button/Button";
 
 export function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
 
   return (
-    <button
-      type="button"
-      className={styles.button}
+    <Button
+      variant="secondary"
       onClick={toggleTheme}
       aria-label={isDark ? "Включить светлую тему" : "Включить тёмную тему"}
     >
       {isDark ? "Светлая тема" : "Тёмная тема"}
-    </button>
+    </Button>
   );
 }

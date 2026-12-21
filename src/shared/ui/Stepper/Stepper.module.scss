@@ -1,0 +1,67 @@
+@use "../../styles/tools" as *;
+
+.list {
+  display: grid;
+  gap: $space-3;
+  list-style: none;
+
+  @include tablet {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  min-width: 0;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+.marker {
+  display: inline-flex;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  font-size: $font-size-sm;
+  font-weight: 700;
+}
+
+.label {
+  padding-top: 3px;
+  font-size: $font-size-sm;
+  overflow-wrap: anywhere;
+
+  @include tablet {
+    padding-top: 0;
+  }
+}
+
+.done .marker {
+  color: var(--color-accent-contrast);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.current .marker {
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+}
+
+.current .label {
+  font-weight: 700;
+}
+
+.upcoming {
+  color: var(--color-text-muted);
+}

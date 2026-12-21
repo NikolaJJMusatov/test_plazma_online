@@ -1,0 +1,106 @@
+@use "../../shared/styles/tools" as *;
+
+.kicker {
+  width: 132px;
+  height: 14px;
+  margin-bottom: $space-3;
+}
+
+.title {
+  width: min(100%, 280px);
+  height: 32px;
+
+  @include tablet {
+    height: 40px;
+  }
+}
+
+.badge {
+  width: 108px;
+  height: 28px;
+  border-radius: 999px;
+}
+
+.lead,
+.leadShort,
+.line,
+.lineShort {
+  height: 16px;
+}
+
+.lead {
+  width: min(100%, 52ch);
+  margin-bottom: $space-2;
+}
+
+.leadShort {
+  width: min(100%, 36ch);
+}
+
+.stepper {
+  display: grid;
+  gap: $space-3;
+  margin-top: $space-5;
+  list-style: none;
+
+  @include tablet {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  min-width: 0;
+
+  @include tablet {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.marker {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.stepLabel {
+  width: 88px;
+  height: 14px;
+  margin-top: 6px;
+
+  @include tablet {
+    margin-top: 0;
+  }
+}
+
+.slotHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+  margin-bottom: $space-4;
+}
+
+.slotTitle {
+  width: 120px;
+  height: 24px;
+}
+
+.button {
+  width: 132px;
+  height: 40px;
+}
+
+.line {
+  width: 100%;
+  margin-bottom: $space-2;
+}
+
+.lineShort {
+  width: 68%;
+}

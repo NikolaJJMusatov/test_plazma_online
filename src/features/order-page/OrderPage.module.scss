@@ -5,19 +5,6 @@
   gap: $space-5;
 }
 
-.hero,
-.slot {
-  @include card;
-}
-
-.hero {
-  padding: $space-5;
-
-  @include tablet {
-    padding: $space-6;
-  }
-}
-
 .kicker {
   margin-bottom: $space-3;
   color: var(--color-accent);
@@ -27,8 +14,16 @@
   text-transform: uppercase;
 }
 
-.title {
+.heroHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
   margin-bottom: $space-3;
+}
+
+.title {
   font-size: $font-size-xl;
   line-height: $line-height-tight;
 
@@ -37,9 +32,23 @@
   }
 }
 
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.lead,
+.muted {
+  color: var(--color-text-muted);
+}
+
 .lead {
   max-width: 62ch;
-  color: var(--color-text-muted);
+}
+
+.stepper {
+  margin-top: $space-5;
 }
 
 .slots {
@@ -49,17 +58,4 @@
   @include tablet {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-
-.slot {
-  padding: $space-5;
-}
-
-.slot h2 {
-  margin-bottom: $space-2;
-  font-size: $font-size-lg;
-}
-
-.slot p {
-  color: var(--color-text-muted);
 }

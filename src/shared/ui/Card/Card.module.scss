@@ -1,0 +1,11 @@
+@use "../../styles/tools" as *;
+
+.card {
+  @include card;
+
+  padding: $space-5;
+
+  @include tablet {
+    padding: $space-6;
+  }
+}
