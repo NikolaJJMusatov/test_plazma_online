@@ -1,4 +1,5 @@
 import type { OrderDto, OrderItemDto } from "./dto";
+import { assertOrderMoney } from "./money";
 import type {
   Currency,
   Invoice,
@@ -153,7 +154,7 @@ export function mapOrderDto(dto: OrderDto): Order {
     "totalCount does not match items length",
   );
 
-  return {
+  const order: Order = {
     number: dto.number,
     processingStatus: resolveProcessingStatus(items),
     paymentStatus: dto.paymentStatus,
@@ -165,4 +166,8 @@ export function mapOrderDto(dto: OrderDto): Order {
     invoice: mapInvoice(dto.invoice),
     items,
   };
+
+  assertOrderMoney(order);
+
+  return order;
 }

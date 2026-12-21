@@ -37,10 +37,11 @@ npm run lint:css
 npm run format
 npm run format:check
 npm run typecheck
+npm run test
 npm run check
 ```
 
-Перед коммитом Husky запускает `npm run check`: ESLint, Stylelint, Prettier и TypeScript.
+Перед коммитом Husky запускает `npm run check`: ESLint, Stylelint, Prettier, TypeScript и unit-тесты.
 
 ## Учебные материалы
 
