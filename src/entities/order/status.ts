@@ -26,39 +26,86 @@ export function getPaymentStatusLabel(status: PaymentStatus): string {
   return PAYMENT_STATUS_LABELS[status];
 }
 
-export function getBuyerNextAction(order: Order): string {
+export function getProcessingNow(order: Order): string {
   if (order.processingStatus === "cancelled") {
-    return "Обработка заявки остановлена. Дополнительных действий не требуется.";
+    return "Обработка заявки остановлена.";
   }
 
   if (order.processingStatus === "needs_clarification") {
-    return "Нужен ваш ответ, чтобы продолжить подбор товаров.";
+    return "Подбор приостановлен: по заявке нужно уточнение.";
   }
 
   if (order.processingStatus === "received") {
-    return "Заявка принята. Мы сообщим, когда начнётся подбор товаров.";
+    return "Заявка получена и ждёт начала подбора товаров.";
   }
 
   if (order.processingStatus === "matching") {
-    return "Пока можно смотреть уже подобранные позиции. Итог ещё может измениться.";
+    return `Сейчас подбираем товары: готово ${order.processedCount} из ${order.totalCount} позиций.`;
+  }
+
+  if (order.processingStatus === "offer_ready") {
+    return "Подбор завершён. Предложение и счёт готовы.";
+  }
+
+  if (order.processingStatus === "fulfilling") {
+    return "Готовим отгрузку подобранных товаров.";
+  }
+
+  if (order.processingStatus === "completed") {
+    return "Все этапы обработки заявки завершены.";
+  }
+
+  return "Следите за обновлением статуса заявки.";
+}
+
+export function getBuyerActionHint(order: Order): string {
+  if (order.processingStatus === "needs_clarification") {
+    return "Нужно ваше действие: ответьте на уточнение, чтобы продолжить подбор.";
   }
 
   if (
     order.processingStatus === "offer_ready" &&
     order.paymentStatus !== "paid"
   ) {
-    return "Проверьте предложение и оплатите счёт, когда будете готовы.";
+    return "Нужно ваше действие: проверьте предложение и оплатите счёт, когда будете готовы.";
+  }
+
+  if (
+    order.processingStatus === "matching" ||
+    order.processingStatus === "received"
+  ) {
+    return "Сейчас от вас ничего не требуется. Оплачивать счёт пока рано.";
   }
 
   if (order.processingStatus === "fulfilling") {
-    return "Оплата учтена. Ожидайте отгрузку по срокам в позициях.";
+    return "Сейчас от вас ничего не требуется. Ожидайте отгрузку.";
   }
 
-  if (order.processingStatus === "completed") {
-    return "Заявка выполнена. Дополнительных действий не требуется.";
+  return "Дополнительных действий от вас не требуется.";
+}
+
+export function getBuyerNextAction(order: Order): string {
+  return `${getProcessingNow(order)} ${getBuyerActionHint(order)}`;
+}
+
+export function getPaymentHint(order: Order): string {
+  if (order.paymentStatus === "paid") {
+    return "Оплата получена. Этот статус не меняет этапы обработки заявки.";
   }
 
-  return "Следите за обновлением статуса заявки.";
+  if (order.paymentStatus === "refunded") {
+    return "По заявке оформлен возврат.";
+  }
+
+  if (order.paymentStatus === "awaiting_payment") {
+    return "Счёт выставлен. Оплату можно провести отдельно от этапов обработки.";
+  }
+
+  if (order.processingStatus === "offer_ready") {
+    return "Заявка не оплачена. Оплатить можно после проверки предложения.";
+  }
+
+  return "Заявка не оплачена. Оплата ещё не требуется: сначала закончим подбор товаров.";
 }
 
 export function getTotalCaption(order: Order): string {

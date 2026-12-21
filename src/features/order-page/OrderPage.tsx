@@ -1,8 +1,11 @@
 import {
-  getBuyerNextAction,
+  getBuyerActionHint,
+  getPaymentHint,
   getPaymentStatusLabel,
+  getProcessingNow,
   getProcessingStatusLabel,
   getTotalCaption,
+  isBuyerActionRequired,
   type Order,
   type PaymentStatus,
   type ProcessingStatus,
@@ -33,8 +36,18 @@ const STEPPER_STATUSES: ProcessingStatus[] = [
   "completed",
 ];
 
+function getStepperStatus(status: ProcessingStatus): ProcessingStatus {
+  if (status === "needs_clarification") {
+    return "matching";
+  }
+
+  return status;
+}
+
 function getStepperItems(currentStatus: ProcessingStatus): StepperItem[] {
-  const currentIndex = STEPPER_STATUSES.indexOf(currentStatus);
+  const currentIndex = STEPPER_STATUSES.indexOf(
+    getStepperStatus(currentStatus),
+  );
 
   return STEPPER_STATUSES.map((status, index) => {
     let state: StepperItem["state"] = "upcoming";
@@ -78,7 +91,14 @@ export function OrderPage({ order }: OrderPageProps) {
         <h2 className={styles.statusTitle}>
           {getProcessingStatusLabel(order.processingStatus)}
         </h2>
-        <p className={styles.lead}>{getBuyerNextAction(order)}</p>
+        <p className={styles.lead}>{getProcessingNow(order)}</p>
+        <p
+          className={
+            isBuyerActionRequired(order) ? styles.actionNeeded : styles.action
+          }
+        >
+          {getBuyerActionHint(order)}
+        </p>
         <div className={styles.stepper}>
           <Stepper items={getStepperItems(order.processingStatus)} />
         </div>
@@ -93,9 +113,7 @@ export function OrderPage({ order }: OrderPageProps) {
             </Badge>
           }
         >
-          <p className={styles.muted}>
-            Статус оплаты учитывается отдельно от обработки заявки.
-          </p>
+          <p className={styles.muted}>{getPaymentHint(order)}</p>
         </Section>
       </Card>
 

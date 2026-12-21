@@ -13,6 +13,12 @@ type StepperProps = {
   label?: string;
 };
 
+const STATE_LABELS: Record<StepperItemState, string> = {
+  done: "Пройден",
+  current: "Сейчас",
+  upcoming: "Дальше",
+};
+
 export function Stepper({
   items,
   label = "Этапы обработки заявки",
@@ -26,9 +32,12 @@ export function Stepper({
           aria-current={item.state === "current" ? "step" : undefined}
         >
           <span className={styles.marker} aria-hidden="true">
-            {index + 1}
+            {item.state === "done" ? "✓" : index + 1}
           </span>
-          <span className={styles.label}>{item.label}</span>
+          <span className={styles.copy}>
+            <span className={styles.label}>{item.label}</span>
+            <span className={styles.state}>{STATE_LABELS[item.state]}</span>
+          </span>
         </li>
       ))}
     </ol>

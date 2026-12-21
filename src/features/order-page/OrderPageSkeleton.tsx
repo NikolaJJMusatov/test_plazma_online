@@ -23,6 +23,7 @@ export function OrderPageSkeleton() {
         <Skeleton className={styles.statusTitle} />
         <Skeleton className={styles.lead} />
         <Skeleton className={styles.leadShort} />
+        <Skeleton className={styles.leadShort} />
         <ol className={styles.stepper} aria-hidden="true">
           {STEPPER_PLACEHOLDERS.map((step) => (
             <li key={step} className={styles.step}>

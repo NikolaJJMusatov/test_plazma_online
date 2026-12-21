@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import orderJson from "@/data/order.json";
 import { mapOrderDto, type OrderDto } from "@/entities/order";
 import {
+  getBuyerActionHint,
   getBuyerNextAction,
+  getPaymentHint,
   getPaymentStatusLabel,
+  getProcessingNow,
   getProcessingStatusLabel,
   getTotalCaption,
   isBuyerActionRequired,
@@ -21,7 +24,17 @@ describe("buyer-facing status rules", () => {
 
   it("explains that the current total is preliminary", () => {
     expect(getTotalCaption(order)).toBe("Предварительно по 9 из 10 позиций");
-    expect(getBuyerNextAction(order)).toContain("Итог ещё может измениться");
+    expect(getBuyerNextAction(order)).toContain("9 из 10");
     expect(isBuyerActionRequired(order)).toBe(false);
+  });
+
+  it("tells the buyer that matching is in progress and payment is early", () => {
+    expect(getProcessingNow(order)).toBe(
+      "Сейчас подбираем товары: готово 9 из 10 позиций.",
+    );
+    expect(getBuyerActionHint(order)).toBe(
+      "Сейчас от вас ничего не требуется. Оплачивать счёт пока рано.",
+    );
+    expect(getPaymentHint(order)).toContain("Оплата ещё не требуется");
   });
 });

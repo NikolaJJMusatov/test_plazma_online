@@ -29,12 +29,25 @@
 }
 
 .lead,
-.muted {
+.muted,
+.action {
   color: var(--color-text-muted);
 }
 
-.lead {
+.lead,
+.action,
+.actionNeeded {
   max-width: 62ch;
+}
+
+.action,
+.actionNeeded {
+  margin-top: $space-2;
+}
+
+.actionNeeded {
+  color: var(--color-warning);
+  font-weight: 600;
 }
 
 .stepper {

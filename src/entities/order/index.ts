@@ -18,8 +18,11 @@ export {
   isTotalFinal,
 } from "./money";
 export {
+  getBuyerActionHint,
   getBuyerNextAction,
+  getPaymentHint,
   getPaymentStatusLabel,
+  getProcessingNow,
   getProcessingStatusLabel,
   getTotalCaption,
   isBuyerActionRequired,
