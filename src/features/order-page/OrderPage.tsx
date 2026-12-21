@@ -181,6 +181,7 @@ export function OrderPage({ order, demoState }: OrderPageProps) {
             actions={
               order.invoice ? (
                 <Button
+                  className={styles.invoiceDownload}
                   href={order.invoice.url}
                   download={order.invoice.filename}
                 >
@@ -205,6 +206,29 @@ export function OrderPage({ order, demoState }: OrderPageProps) {
             )}
           </Section>
         </Card>
+      </div>
+
+      <div className={styles.mobileBar} data-mobile-actions="">
+        <div className={styles.mobileBarCopy}>
+          <p className={styles.mobileBarCaption}>Итог</p>
+          <p className={styles.mobileBarAmount}>
+            <Money
+              kopecks={hasPricedItems ? order.totalKopecks : null}
+              fallback="После подбора"
+            />
+          </p>
+        </div>
+        {order.invoice ? (
+          <Button
+            className={styles.mobileBarAction}
+            href={order.invoice.url}
+            download={order.invoice.filename}
+          >
+            Скачать счёт
+          </Button>
+        ) : (
+          <p className={styles.mobileBarNote}>Счёт ещё не готов</p>
+        )}
       </div>
     </div>
   );

@@ -4,8 +4,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  padding: 0 $space-4;
+  min-height: 44px;
+  max-width: 100%;
+  padding: $space-2 $space-4;
   border: 1px solid transparent;
   border-radius: $radius-sm;
   font-weight: 600;

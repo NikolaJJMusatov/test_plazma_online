@@ -3,10 +3,20 @@
 .page {
   display: grid;
   gap: $space-5;
+  min-width: 0;
+}
+
+.page > * {
+  min-width: 0;
 }
 
 .pageHeader {
   display: grid;
+}
+
+.orderTitle,
+.statusTitle {
+  overflow-wrap: anywhere;
 }
 
 .orderTitle {
@@ -32,6 +42,7 @@
 .muted,
 .action {
   color: var(--color-text-muted);
+  overflow-wrap: anywhere;
 }
 
 .lead,
@@ -48,6 +59,7 @@
 .actionNeeded {
   color: var(--color-warning);
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .stepper {
@@ -57,6 +69,7 @@
 .details {
   display: grid;
   gap: $space-4;
+  min-width: 0;
 
   @include tablet {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -109,4 +122,57 @@
 
 .payerDetails dd {
   overflow-wrap: anywhere;
+}
+
+.invoiceDownload {
+  @include mobile-only {
+    display: none;
+  }
+}
+
+.mobileBar {
+  display: none;
+
+  @include mobile-only {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3;
+    padding: $space-3 $space-4 calc(#{$space-3} + env(safe-area-inset-bottom));
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.mobileBarCopy {
+  min-width: 0;
+}
+
+.mobileBarCaption,
+.mobileBarNote {
+  color: var(--color-text-muted);
+  font-size: $font-size-sm;
+  overflow-wrap: anywhere;
+}
+
+.mobileBarAmount {
+  font-size: $font-size-lg;
+  font-weight: 700;
+  line-height: $line-height-tight;
+}
+
+.mobileBarNote {
+  flex: 0 0 auto;
+  max-width: 42%;
+  text-align: right;
+}
+
+.mobileBarAction {
+  flex-shrink: 0;
 }

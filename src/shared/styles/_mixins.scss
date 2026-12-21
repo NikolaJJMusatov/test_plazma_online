@@ -50,3 +50,7 @@
   white-space: nowrap;
   border: 0;
 }
+
+@mixin wrap-anywhere {
+  overflow-wrap: anywhere;
+}

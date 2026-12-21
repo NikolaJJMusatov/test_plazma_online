@@ -4,6 +4,10 @@
   display: flex;
   min-height: 100vh;
   flex-direction: column;
+
+  @include mobile-only {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
 }
 
 .header {
@@ -29,10 +33,15 @@
   min-width: 0;
 }
 
+.headerInner > :last-child {
+  flex-shrink: 0;
+}
+
 .brand {
   font-size: $font-size-lg;
   font-weight: 700;
   line-height: $line-height-tight;
+  overflow-wrap: anywhere;
 }
 
 .caption {
@@ -59,4 +68,5 @@
 
 .footerInner {
   padding-block: $space-4;
+  overflow-wrap: anywhere;
 }
