@@ -1,3 +1,4 @@
+import type { DemoState } from "@/api/demo-state";
 import {
   getBuyerActionHint,
   getPaymentHint,
@@ -20,11 +21,13 @@ import {
   Stepper,
   type StepperItem,
 } from "@/shared/ui";
+import { DemoSwitcher } from "./DemoSwitcher";
 import { OrderItems } from "./OrderItems";
 import styles from "./OrderPage.module.scss";
 
 type OrderPageProps = {
   order: Order;
+  demoState: DemoState;
 };
 
 type BadgeTone = "neutral" | "accent" | "warning" | "success" | "danger";
@@ -81,11 +84,14 @@ function getPaymentBadgeTone(status: PaymentStatus): BadgeTone {
   return "warning";
 }
 
-export function OrderPage({ order }: OrderPageProps) {
+export function OrderPage({ order, demoState }: OrderPageProps) {
   const totalChangeHint = getTotalChangeHint(order);
+  const hasPricedItems = order.processedCount > 0;
 
   return (
     <div className={styles.page}>
+      <DemoSwitcher currentState={demoState} />
+
       <header className={styles.pageHeader}>
         <h1 className={styles.orderTitle}>Заявка №{order.number}</h1>
       </header>
@@ -125,6 +131,7 @@ export function OrderPage({ order }: OrderPageProps) {
           items={order.items}
           processedCount={order.processedCount}
           totalCount={order.totalCount}
+          processingStatus={order.processingStatus}
         />
       </Card>
 
@@ -133,7 +140,7 @@ export function OrderPage({ order }: OrderPageProps) {
           <Section title="Итог">
             <p className={styles.muted}>{getTotalCaption(order)}</p>
             <p className={styles.amount}>
-              <Money kopecks={order.totalKopecks} />
+              <Money kopecks={hasPricedItems ? order.totalKopecks : null} />
             </p>
             {totalChangeHint ? (
               <p className={styles.muted}>{totalChangeHint}</p>

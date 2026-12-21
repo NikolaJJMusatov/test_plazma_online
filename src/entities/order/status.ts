@@ -109,6 +109,10 @@ export function getPaymentHint(order: Order): string {
 }
 
 export function getTotalCaption(order: Order): string {
+  if (order.processedCount === 0) {
+    return "Итог появится после подбора";
+  }
+
   if (!isTotalFinal(order)) {
     return `Предварительно по ${order.processedCount} позициям`;
   }
@@ -119,6 +123,10 @@ export function getTotalCaption(order: Order): string {
 export function getTotalChangeHint(order: Order): string | null {
   if (isTotalFinal(order)) {
     return null;
+  }
+
+  if (order.processedCount === 0) {
+    return "Сумма появится, когда начнётся подбор товаров.";
   }
 
   const pendingItem = order.items.find((item) => item.status === "pending");

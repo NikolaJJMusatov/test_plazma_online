@@ -1,7 +1,11 @@
 "use client";
 
 import { useId, useState } from "react";
-import type { OrderItem, OrderItemStatus } from "@/entities/order";
+import type {
+  OrderItem,
+  OrderItemStatus,
+  ProcessingStatus,
+} from "@/entities/order";
 import { Badge, Money } from "@/shared/ui";
 import styles from "./OrderItems.module.scss";
 
@@ -11,6 +15,7 @@ type OrderItemsProps = {
   items: OrderItem[];
   processedCount: number;
   totalCount: number;
+  processingStatus: ProcessingStatus;
 };
 
 const ITEM_STATUS_LABELS: Record<OrderItemStatus, string> = {
@@ -18,6 +23,14 @@ const ITEM_STATUS_LABELS: Record<OrderItemStatus, string> = {
   pending: "Подбираем товар",
   unavailable: "Нет предложения",
 };
+
+function getPendingItemLabel(processingStatus: ProcessingStatus): string {
+  if (processingStatus === "received") {
+    return "Ожидает подбора";
+  }
+
+  return ITEM_STATUS_LABELS.pending;
+}
 
 function getItemBadgeTone(status: OrderItemStatus): BadgeTone {
   if (status === "matched") {
@@ -31,9 +44,14 @@ function getItemBadgeTone(status: OrderItemStatus): BadgeTone {
   return "warning";
 }
 
-function getSupplierText(item: OrderItem): string {
+function getSupplierText(
+  item: OrderItem,
+  processingStatus: ProcessingStatus,
+): string {
   if (item.status === "pending") {
-    return "Товар ещё подбираем";
+    return processingStatus === "received"
+      ? "Подбор ещё не начат"
+      : "Товар ещё подбираем";
   }
 
   if (item.status === "unavailable" || !item.supplierName) {
@@ -43,7 +61,13 @@ function getSupplierText(item: OrderItem): string {
   return item.supplierName;
 }
 
-function OrderItemCard({ item }: { item: OrderItem }) {
+function OrderItemCard({
+  item,
+  processingStatus,
+}: {
+  item: OrderItem;
+  processingStatus: ProcessingStatus;
+}) {
   const isPending = item.status === "pending";
 
   return (
@@ -51,7 +75,9 @@ function OrderItemCard({ item }: { item: OrderItem }) {
       <div className={styles.itemHeader}>
         <span className={styles.itemIndex}>Позиция {item.id}</span>
         <Badge tone={getItemBadgeTone(item.status)}>
-          {ITEM_STATUS_LABELS[item.status]}
+          {item.status === "pending"
+            ? getPendingItemLabel(processingStatus)
+            : ITEM_STATUS_LABELS[item.status]}
         </Badge>
       </div>
 
@@ -67,7 +93,7 @@ function OrderItemCard({ item }: { item: OrderItem }) {
               item.supplierName ? styles.nameValue : styles.namePending
             }
           >
-            {getSupplierText(item)}
+            {getSupplierText(item, processingStatus)}
           </p>
           {item.supplierSku ? (
             <p className={styles.sku}>Артикул {item.supplierSku}</p>
@@ -102,8 +128,9 @@ function OrderItemCard({ item }: { item: OrderItem }) {
 
       {isPending ? (
         <p className={styles.pendingNote}>
-          Эта позиция пока не входит в текущий итог. Цена появится после
-          подбора.
+          {processingStatus === "received"
+            ? "Эта позиция ещё не подобрана и не входит в итог."
+            : "Эта позиция пока не входит в текущий итог. Цена появится после подбора."}
         </p>
       ) : null}
     </li>
@@ -114,10 +141,17 @@ export function OrderItems({
   items,
   processedCount,
   totalCount,
+  processingStatus,
 }: OrderItemsProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const pendingItem = items.find((item) => item.status === "pending");
+  const pendingHint =
+    processingStatus === "received"
+      ? "Все позиции ждут начала подбора"
+      : pendingItem
+        ? `Подбираем товар: ${pendingItem.clientName}`
+        : null;
 
   return (
     <section className={styles.section}>
@@ -159,10 +193,8 @@ export function OrderItems({
         </button>
       </h2>
 
-      {!open && pendingItem ? (
-        <p className={styles.pendingHint}>
-          Подбираем товар: {pendingItem.clientName}
-        </p>
+      {!open && pendingHint ? (
+        <p className={styles.pendingHint}>{pendingHint}</p>
       ) : null}
 
       <div
@@ -176,7 +208,11 @@ export function OrderItems({
         <div className={styles.panelInner}>
           <ol className={styles.itemList}>
             {items.map((item) => (
-              <OrderItemCard key={item.id} item={item} />
+              <OrderItemCard
+                key={item.id}
+                item={item}
+                processingStatus={processingStatus}
+              />
             ))}
           </ol>
         </div>
