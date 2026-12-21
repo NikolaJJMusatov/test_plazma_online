@@ -27,6 +27,19 @@ npm run build
 npm start
 ```
 
+Проверки качества:
+
+```bash
+npm run lint
+npm run lint:css
+npm run format
+npm run format:check
+npm run typecheck
+npm run check
+```
+
+Перед коммитом Husky запускает `npm run check`: ESLint, Stylelint, Prettier и TypeScript.
+
 ## Учебные материалы
 
 - `src/data/order.json` — заявка, реквизиты и позиции

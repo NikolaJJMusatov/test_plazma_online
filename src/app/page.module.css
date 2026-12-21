@@ -12,7 +12,7 @@
   padding: 32px;
   border: 1px solid #d7dee7;
   border-radius: 16px;
-  background: #ffffff;
+  background: #fff;
 }
 
 .kicker {
@@ -36,7 +36,7 @@
   line-height: 1.6;
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
   .main {
     padding: 24px;
   }

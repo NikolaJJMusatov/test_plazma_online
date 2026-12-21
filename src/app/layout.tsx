@@ -9,7 +9,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Кабинет покупателя",
-  description: "Прототип кабинета покупателя: статус заявки, подобранные товары и счёт.",
+  description:
+    "Прототип кабинета покупателя: статус заявки, подобранные товары и счёт.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

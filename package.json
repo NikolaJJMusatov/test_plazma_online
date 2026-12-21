@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run lint && npm run lint:css && npm run format:check && npm run typecheck",
+    "prepare": "husky"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -19,6 +25,12 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.10.3",
+    "stylelint": "^17.16.0",
+    "stylelint-config-css-modules": "^4.7.0",
+    "stylelint-config-standard": "^40.0.0",
     "typescript": "^5"
   }
 }
