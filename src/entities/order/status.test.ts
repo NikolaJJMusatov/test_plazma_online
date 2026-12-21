@@ -9,6 +9,7 @@ import {
   getProcessingNow,
   getProcessingStatusLabel,
   getTotalCaption,
+  getTotalChangeHint,
   isBuyerActionRequired,
 } from "./status";
 
@@ -23,7 +24,10 @@ describe("buyer-facing status rules", () => {
   });
 
   it("explains that the current total is preliminary", () => {
-    expect(getTotalCaption(order)).toBe("Предварительно по 9 из 10 позиций");
+    expect(getTotalCaption(order)).toBe("Предварительно по 9 позициям");
+    expect(getTotalChangeHint(order)).toBe(
+      "Итог изменится после подбора 10-й позиции.",
+    );
     expect(getBuyerNextAction(order)).toContain("9 из 10");
     expect(isBuyerActionRequired(order)).toBe(false);
   });

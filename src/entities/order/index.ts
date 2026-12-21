@@ -25,5 +25,6 @@ export {
   getProcessingNow,
   getProcessingStatusLabel,
   getTotalCaption,
+  getTotalChangeHint,
   isBuyerActionRequired,
 } from "./status";

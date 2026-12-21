@@ -5,6 +5,7 @@ import {
   getProcessingNow,
   getProcessingStatusLabel,
   getTotalCaption,
+  getTotalChangeHint,
   isBuyerActionRequired,
   type Order,
   type PaymentStatus,
@@ -81,6 +82,8 @@ function getPaymentBadgeTone(status: PaymentStatus): BadgeTone {
 }
 
 export function OrderPage({ order }: OrderPageProps) {
+  const totalChangeHint = getTotalChangeHint(order);
+
   return (
     <div className={styles.page}>
       <header className={styles.pageHeader}>
@@ -128,17 +131,40 @@ export function OrderPage({ order }: OrderPageProps) {
       <div className={styles.details}>
         <Card>
           <Section title="Итог">
+            <p className={styles.muted}>{getTotalCaption(order)}</p>
             <p className={styles.amount}>
               <Money kopecks={order.totalKopecks} />
             </p>
-            <p className={styles.muted}>{getTotalCaption(order)}</p>
+            {totalChangeHint ? (
+              <p className={styles.muted}>{totalChangeHint}</p>
+            ) : null}
           </Section>
         </Card>
 
         <Card>
           <Section title="Плательщик">
             <p className={styles.payerName}>{order.payer.name}</p>
-            <p className={styles.muted}>{order.payer.email}</p>
+            <dl className={styles.payerDetails}>
+              <div>
+                <dt>ИНН</dt>
+                <dd>{order.payer.inn}</dd>
+              </div>
+              <div>
+                <dt>КПП</dt>
+                <dd>{order.payer.kpp}</dd>
+              </div>
+              <div>
+                <dt>Адрес</dt>
+                <dd>{order.payer.address}</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>{order.payer.email}</dd>
+              </div>
+            </dl>
+            {order.payer.isFictional ? (
+              <p className={styles.muted}>{order.payer.note}</p>
+            ) : null}
           </Section>
         </Card>
 
@@ -159,7 +185,11 @@ export function OrderPage({ order }: OrderPageProps) {
             {order.invoice ? (
               <>
                 <p className={styles.invoiceNumber}>{order.invoice.number}</p>
-                <p className={styles.muted}>{order.invoice.note}</p>
+                <p className={styles.muted}>
+                  {order.invoice.isTraining
+                    ? "Учебный счёт. Не для реальных платежей"
+                    : order.invoice.note}
+                </p>
               </>
             ) : (
               <p className={styles.muted}>

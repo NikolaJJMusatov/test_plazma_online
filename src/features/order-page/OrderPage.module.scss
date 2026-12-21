@@ -78,7 +78,7 @@
 }
 
 .amount {
-  margin-bottom: $space-2;
+  margin-block: $space-2;
   font-size: $font-size-xl;
   font-weight: 700;
   line-height: $line-height-tight;
@@ -86,7 +86,27 @@
 
 .payerName,
 .invoiceNumber {
-  margin-bottom: $space-2;
+  margin-bottom: $space-3;
   font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.payerDetails {
+  display: grid;
+  gap: $space-2;
+  margin-bottom: $space-3;
+}
+
+.payerDetails div {
+  display: grid;
+  gap: 2px;
+}
+
+.payerDetails dt {
+  color: var(--color-text-muted);
+  font-size: $font-size-sm;
+}
+
+.payerDetails dd {
   overflow-wrap: anywhere;
 }
